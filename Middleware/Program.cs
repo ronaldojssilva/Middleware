@@ -19,8 +19,8 @@ public class LoggingMiddleware
     }
     public async Task InvokeAsync(HttpContext context)
     {
-        Console.WriteLine($"Request: {context.Request.Method} {context.Request.Path}");
+        Console.WriteLine("antes");
         await _next(context);
-        Console.WriteLine($"Response: {context.Response.StatusCode}");
+        Console.WriteLine("depois");
     }
 }
