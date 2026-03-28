@@ -7,7 +7,7 @@ builder.Services.AddSingleton<IExceptionHandler, DefaultExceptionHandler>();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlerMiddleware4>();
-app.UseMiddleware<HealthCheckMiddleware2>();
+//app.UseMiddleware<HealthCheckMiddleware2>();
 
 
 //app.UseMiddleware<PerformanceMiddleware>();
@@ -25,6 +25,14 @@ app.UseMiddleware<HealthCheckMiddleware2>();
 
 //app.UseMiddleware<RequestLoggingMiddleware>();
 
+
+app.Map("/health", healthApp =>
+{
+    healthApp.Run(async context =>
+    {
+        await context.Response.WriteAsync("Healthy");
+    });
+});
 
 app.MapGet("/teste", () => "Hello World Middleware!");
 
