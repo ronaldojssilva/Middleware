@@ -1,20 +1,3 @@
-//app.Use(async (context, next) =>
-//{
-//    Console.WriteLine("Lambda Function Antes");
-
-//    await next();
-
-//    Console.WriteLine("Lambda Function Depois");
-//});
-
-//app.UseMiddleware<LoggingMiddleware>();
-
-//app.UseMiddleware<RequestLoggingMiddleware>();
-
-
-
-
-
 internal class HealthCheckMiddleware
 {
     private readonly RequestDelegate _next;
