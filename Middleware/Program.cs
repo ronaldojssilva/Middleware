@@ -6,7 +6,9 @@ builder.Services.AddSingleton<IExceptionHandler, DefaultExceptionHandler>();
 
 var app = builder.Build();
 
-//app.UseMiddleware<ExceptionHandlerMiddleware4>();
+app.UseMiddleware<ExceptionHandlerMiddleware4>();
+
+app.UseMiddleware<HealthCheckMiddleware>();
 
 //app.UseMiddleware<PerformanceMiddleware>();
 
@@ -26,9 +28,9 @@ var app = builder.Build();
 
 app.MapGet("/teste", () => "Hello World Middleware!");
 
-//app.MapGet("/erro", () =>
-//{
-//    throw new Exception("Erro de teste");
-//});
+app.MapGet("/erro", () =>
+{
+    throw new Exception("Erro de teste");
+});
 
 app.Run();
